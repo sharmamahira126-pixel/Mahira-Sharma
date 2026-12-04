@@ -39,7 +39,7 @@ export function Reveal({ children, className = '', delay = 0 }: { children: Reac
 export function Section({ id, children, className = '', tone = 'ivory' }: { id?: string; children: ReactNode; className?: string; tone?: 'ivory' | 'white' | 'navy' | 'sage' }) {
   const tones = {
     ivory: '',
-    white: 'bg-white/60',
+    white: 'bg-ivory',
     navy: 'bg-navy text-ivory',
     sage: 'bg-sage-100/70',
   }
@@ -80,9 +80,9 @@ export function SectionHeading({ eyebrow, title, intro, light = false, center = 
 
 /* ---------------- Status: a quiet small-caps marker, not a pill ---------------- */
 const statusStyles: Record<Status, { label: string; dot: string; text: string }> = {
-  completed: { label: 'Completed', dot: 'bg-sage', text: 'text-[#4E6B53]' },
+  completed: { label: 'Completed', dot: 'bg-sage', text: 'text-[#2E8A5E]' },
   published: { label: 'Published', dot: 'bg-teal', text: 'text-teal' },
-  ongoing: { label: 'Ongoing', dot: 'bg-[#C9A050]', text: 'text-[#8A6A2E]' },
+  ongoing: { label: 'Ongoing', dot: 'bg-[#F0A93B]', text: 'text-[#A0640E]' },
   planned: { label: 'Planned', dot: 'border border-navy/50 bg-transparent', text: 'text-navy/70' },
 }
 export function StatusBadge({ status }: { status: Status }) {
@@ -115,16 +115,16 @@ export function ImageSlot({ image, className = '', aspect = 'aspect-[4/3]', tone
     )
   }
   const tones = {
-    sage: 'bg-[#EEF0EA] text-teal/80',
+    sage: 'bg-[#EAF4FA] text-teal/80',
     navy: 'bg-navy-700 text-sage-200',
-    rose: 'bg-[#F4ECE8] text-rose-iron/80',
+    rose: 'bg-[#FFF0F1] text-rose-iron/80',
   }
   const empty = (
     <div
       role="img"
       aria-label={`Photo to be added: ${image.alt}`}
       className={`relative flex ${aspect} ${rounded} w-full items-center justify-center overflow-hidden ${tones[tone]} ${pinned ? '' : className}`}
-      style={{ backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 9px, rgba(23,43,69,.035) 9px 10px)' }}
+      style={{ backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 9px, rgba(22,51,92,.04) 9px 10px)' }}
     >
       <span className="flex max-w-[80%] flex-col items-center gap-1 text-center">
         <Icon name="image" className="h-5 w-5 opacity-50" />
@@ -149,7 +149,7 @@ const btn: Record<BtnVariant, string> = {
   outline: 'border border-navy/30 text-navy hover:border-navy hover:bg-navy/[0.03]',
   light: 'bg-ivory text-navy hover:bg-white',
   ghost: '!px-0 !py-0 ink-link',
-  rose: 'bg-rose-iron text-white hover:bg-[#9c3a3e]',
+  rose: 'bg-rose-iron text-white hover:bg-[#C5333E]',
 }
 export const btnBase = 'inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal'
 

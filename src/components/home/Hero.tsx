@@ -5,7 +5,7 @@ import { ImageSlot, LinkButton, Reveal } from '../ui/primitives'
 
 export function Hero() {
   return (
-    <section id="home" className="relative pt-24 lg:pt-32">
+    <section id="home" className="relative bg-[linear-gradient(160deg,#E8F4FF_0%,#F1FAF5_45%,#FFFFFF_80%)] pt-24 lg:pt-32">
       <div className="mx-auto grid max-w-site gap-14 px-4 pb-14 sm:px-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20 lg:px-8 lg:pb-20">
         <Reveal>
           <p className="font-display text-[15px] italic text-teal">{hero.eyebrow}</p>
@@ -14,7 +14,7 @@ export function Hero() {
             <br />
             Sharma
           </h1>
-          <p className="mt-7 max-w-xl font-display text-[1.6rem] italic leading-snug text-charcoal/85 sm:text-[1.85rem]">
+          <p className="mt-7 max-w-xl font-display text-[1.6rem] italic leading-snug text-teal sm:text-[1.85rem]">
             Exploring the science of life, health <span className="whitespace-nowrap">&amp; human</span> wellbeing.
           </p>
 

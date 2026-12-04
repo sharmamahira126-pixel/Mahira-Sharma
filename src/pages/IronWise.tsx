@@ -24,7 +24,7 @@ export default function IronWise() {
   usePageMeta(
     'IronWise | Anaemia Awareness for Adolescent Girls',
     'IronWise is a student-led public health initiative making anaemia awareness accessible, bilingual and measurable for adolescent girls in India, through a digital hub, peer Iron Ambassadors and measured impact.',
-    '#B5474B',
+    '#E0444F',
   )
   useEffect(() => {
     window.scrollTo({ top: 0 })

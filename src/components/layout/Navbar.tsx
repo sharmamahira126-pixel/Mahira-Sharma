@@ -64,7 +64,7 @@ export function Navbar({ brand, items, homeRoute, theme = 'portfolio' }: Props) 
   const isIW = theme === 'ironwise'
   const bar = scrolled
     ? isIW
-      ? 'bg-[#FBF9F5]/95 border-b border-navy/10'
+      ? 'bg-[#FFFFFF]/95 border-b border-navy/10'
       : 'bg-ivory/95 border-b border-navy/10'
     : 'bg-transparent'
 
@@ -81,7 +81,7 @@ export function Navbar({ brand, items, homeRoute, theme = 'portfolio' }: Props) 
             if (item.highlight) {
               return (
                 <li key={item.id} className="mx-1.5">
-                  <button onClick={() => go(item)} className={`inline-flex items-center gap-1.5 border-l border-navy/15 py-1 pl-4 font-display text-[15px] italic transition-colors ${isIW ? 'text-navy hover:text-teal' : 'text-rose-iron hover:text-[#8f3539]'}`}>
+                  <button onClick={() => go(item)} className={`inline-flex items-center gap-1.5 border-l border-navy/15 py-1 pl-4 font-display text-[15px] italic transition-colors ${isIW ? 'text-navy hover:text-teal' : 'text-rose-iron hover:text-[#C5333E]'}`}>
                     {isIW && <Icon name="arrow" className="h-3.5 w-3.5 rotate-180" strokeWidth={1.8} />}
                     {item.label}
                     {!isIW && <Icon name="drop" className="h-3.5 w-3.5" strokeWidth={1.8} />}

@@ -10,10 +10,10 @@ export function OxygenInfographic() {
       text: 'Iron absorbed from the diet is used to build haemoglobin.',
       art: (
         <svg viewBox="0 0 120 120" className="h-24 w-24" aria-hidden="true">
-          <circle cx="60" cy="60" r="44" fill="#E7EDE7" />
-          <path d="M38 78c0-22 14-36 44-38 0 26-16 38-44 38z" fill="#829B86" />
-          <path d="M38 78l26-24" stroke="#F8F7F2" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="84" cy="80" r="14" fill="#B5474B" />
+          <circle cx="60" cy="60" r="44" fill="#E4F5EC" />
+          <path d="M38 78c0-22 14-36 44-38 0 26-16 38-44 38z" fill="#3FA37A" />
+          <path d="M38 78l26-24" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="84" cy="80" r="14" fill="#E0444F" />
           <text x="84" y="85" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" fontFamily="Manrope, sans-serif">Fe</text>
         </svg>
       ),
@@ -24,12 +24,12 @@ export function OxygenInfographic() {
       text: 'Inside red blood cells, iron sits at the heart of haemoglobin.',
       art: (
         <svg viewBox="0 0 120 120" className="h-24 w-24" aria-hidden="true">
-          <ellipse cx="60" cy="60" rx="46" ry="40" fill="#B5474B" />
-          <ellipse cx="60" cy="60" rx="24" ry="18" fill="#9c3a3e" />
+          <ellipse cx="60" cy="60" rx="46" ry="40" fill="#E0444F" />
+          <ellipse cx="60" cy="60" rx="24" ry="18" fill="#C5333E" />
           {[[42, 48], [78, 48], [42, 74], [78, 74]].map(([x, y]) => (
             <g key={`${x}${y}`}>
-              <circle cx={x} cy={y} r="8" fill="#F6E7E5" />
-              <text x={x} y={y + 3.5} textAnchor="middle" fontSize="9" fontWeight="700" fill="#B5474B" fontFamily="Manrope, sans-serif">Fe</text>
+              <circle cx={x} cy={y} r="8" fill="#FFEDEF" />
+              <text x={x} y={y + 3.5} textAnchor="middle" fontSize="9" fontWeight="700" fill="#E0444F" fontFamily="Manrope, sans-serif">Fe</text>
             </g>
           ))}
         </svg>
@@ -41,11 +41,11 @@ export function OxygenInfographic() {
       text: 'In the lungs, oxygen binds to haemoglobin.',
       art: (
         <svg viewBox="0 0 120 120" className="h-24 w-24" aria-hidden="true">
-          <path d="M60 18v40" stroke="#527F80" strokeWidth="5" strokeLinecap="round" />
-          <path d="M54 40c-22-6-34 18-34 38 0 14 8 20 18 20s16-8 16-20zM66 40c22-6 34 18 34 38 0 14-8 20-18 20s-16-8-16-20z" fill="#E3ECEC" stroke="#527F80" strokeWidth="3" />
+          <path d="M60 18v40" stroke="#0E8C8C" strokeWidth="5" strokeLinecap="round" />
+          <path d="M54 40c-22-6-34 18-34 38 0 14 8 20 18 20s16-8 16-20zM66 40c22-6 34 18 34 38 0 14-8 20-18 20s-16-8-16-20z" fill="#DDF3F2" stroke="#0E8C8C" strokeWidth="3" />
           {[[36, 72], [84, 72], [44, 88], [76, 88]].map(([x, y]) => (
             <g key={`${x}${y}`}>
-              <circle cx={x} cy={y} r="7" fill="#527F80" />
+              <circle cx={x} cy={y} r="7" fill="#0E8C8C" />
               <text x={x} y={y + 3} textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#fff" fontFamily="Manrope, sans-serif">O₂</text>
             </g>
           ))}
@@ -58,9 +58,9 @@ export function OxygenInfographic() {
       text: 'Blood carries oxygen to muscles, brain and organs for energy.',
       art: (
         <svg viewBox="0 0 120 120" className="h-24 w-24" aria-hidden="true">
-          <circle cx="60" cy="60" r="44" fill="#172B45" />
-          <path d="M60 30c8 0 14 6 14 14s-6 14-14 14-14-6-14-14 6-14 14-14zM38 92c0-14 10-24 22-24s22 10 22 24" fill="none" stroke="#F8F7F2" strokeWidth="4" strokeLinecap="round" />
-          <path d="M84 26l-6 12h8l-6 12" fill="none" stroke="#D2DDD3" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="60" cy="60" r="44" fill="#16335C" />
+          <path d="M60 30c8 0 14 6 14 14s-6 14-14 14-14-6-14-14 6-14 14-14zM38 92c0-14 10-24 22-24s22 10 22 24" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+          <path d="M84 26l-6 12h8l-6 12" fill="none" stroke="#B9E6CF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
     },
@@ -74,7 +74,7 @@ export function OxygenInfographic() {
       </figcaption>
       <ol className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         <svg className="pointer-events-none absolute left-[12%] right-[12%] top-12 hidden h-2 w-[76%] lg:block" preserveAspectRatio="none" viewBox="0 0 100 2" aria-hidden="true">
-          <line x1="0" y1="1" x2="100" y2="1" stroke="#B5474B" strokeWidth="1.2" strokeDasharray="3 3" className="animate-flow" vectorEffect="non-scaling-stroke" />
+          <line x1="0" y1="1" x2="100" y2="1" stroke="#E0444F" strokeWidth="1.2" strokeDasharray="3 3" className="animate-flow" vectorEffect="non-scaling-stroke" />
         </svg>
         {steps.map((s) => (
           <li key={s.n} className="relative flex flex-col items-center text-center">

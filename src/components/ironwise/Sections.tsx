@@ -32,7 +32,7 @@ export function IWHero() {
           <p className="mx-auto mt-6 max-w-3xl font-display text-2xl italic leading-snug text-navy sm:text-3xl">{iw.hero.tagline}</p>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-charcoal/75">{iw.hero.subtitle}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <button onClick={() => scrollToId('hub')} className={`${btnBase} bg-rose-iron text-white hover:bg-[#9c3a3e]`}>
+            <button onClick={() => scrollToId('hub')} className={`${btnBase} bg-rose-iron text-white hover:bg-[#C5333E]`}>
               Explore IronWise <Icon name="arrow" className="h-4 w-4" />
             </button>
             <button onClick={() => scrollToId('learn')} className={`${btnBase} border border-navy/25 text-navy hover:bg-navy hover:text-ivory`}>
@@ -105,8 +105,8 @@ export function IWProblem() {
               <div className="mb-6 flex gap-1.5" aria-hidden="true">
                 {Array.from({ length: 10 }).map((_, i) => (
                   <svg key={i} viewBox="0 0 24 40" className="h-10 w-6 sm:h-12 sm:w-7">
-                    <circle cx="12" cy="7" r="5.5" fill={i < 6 ? '#D86B6F' : 'rgba(248,247,242,.25)'} />
-                    <path d="M3 40V22a9 9 0 0 1 18 0v18z" fill={i < 6 ? '#D86B6F' : 'rgba(248,247,242,.25)'} />
+                    <circle cx="12" cy="7" r="5.5" fill={i < 6 ? '#FF7A83' : 'rgba(255,255,255,.25)'} />
+                    <path d="M3 40V22a9 9 0 0 1 18 0v18z" fill={i < 6 ? '#FF7A83' : 'rgba(255,255,255,.25)'} />
                   </svg>
                 ))}
               </div>

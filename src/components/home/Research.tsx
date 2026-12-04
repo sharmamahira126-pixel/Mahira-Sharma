@@ -15,7 +15,7 @@ export function Research() {
         {research.map((r, idx) => (
           <Reveal key={r.id}>
             {/* Styled like a printed preprint: a sheet of paper with a ruled header */}
-            <article className="relative rounded-[2px] border border-navy/[0.12] bg-[#FDFCF9] px-6 py-8 shadow-paper sm:px-10 sm:py-10">
+            <article className="relative rounded-[2px] border border-navy/[0.12] bg-[#FFFFFF] px-6 py-8 shadow-paper sm:px-10 sm:py-10">
               <header className="flex flex-wrap items-baseline justify-between gap-3 border-b border-navy/20 pb-3">
                 <span className="smallcaps text-[13px] font-semibold text-charcoal/60">{r.label}</span>
                 <StatusBadge status={r.status} />

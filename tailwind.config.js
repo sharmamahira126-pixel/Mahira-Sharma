@@ -4,13 +4,13 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: { DEFAULT: '#172B45', 900: '#0F1E31', 700: '#24405F' },
-        sage: { DEFAULT: '#829B86', 100: '#E7EDE7', 200: '#D2DDD3' },
-        ivory: { DEFAULT: '#F8F7F2', 200: '#EFEDE4', 300: '#E6E2D6' },
-        teal: { DEFAULT: '#527F80', 100: '#E3ECEC' },
-        charcoal: '#30343B',
+        navy: { DEFAULT: '#16335C', 900: '#0E2341', 700: '#22477A' },
+        sage: { DEFAULT: '#3FA37A', 100: '#E4F5EC', 200: '#B9E6CF' },
+        ivory: { DEFAULT: '#F3F8FC', 200: '#E6F0F7', 300: '#D5E5F0' },
+        teal: { DEFAULT: '#0E8C8C', 100: '#DDF3F2' },
+        charcoal: '#2A3340',
         // IronWise accents
-        rose: { iron: '#B5474B', soft: '#F6E7E5' },
+        rose: { iron: '#E0444F', soft: '#FFEDEF' },
       },
       fontFamily: {
         display: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -21,7 +21,7 @@ export default {
       boxShadow: {
         card: '0 1px 2px rgba(23,43,69,.05)',
         lift: '0 1px 2px rgba(23,43,69,.08), 0 10px 24px -14px rgba(23,43,69,.28)',
-        paper: '0 1px 1px rgba(48,52,59,.08), 0 6px 14px -8px rgba(48,52,59,.25)',
+        paper: '0 1px 2px rgba(22,51,92,.08), 0 8px 18px -10px rgba(22,51,92,.25)',
       },
     },
   },
