@@ -64,13 +64,13 @@ export function Navbar({ brand, items, homeRoute, theme = 'portfolio' }: Props) 
   const isIW = theme === 'ironwise'
   const bar = scrolled
     ? isIW
-      ? 'bg-white/90 shadow-[0_1px_0_rgba(23,43,69,.08)] backdrop-blur-md'
-      : 'bg-ivory/90 shadow-[0_1px_0_rgba(23,43,69,.08)] backdrop-blur-md'
+      ? 'bg-[#FBF9F5]/95 border-b border-navy/10'
+      : 'bg-ivory/95 border-b border-navy/10'
     : 'bg-transparent'
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${bar}`}>
-      <nav className="mx-auto flex h-16 max-w-site items-center justify-between px-4 sm:px-6 lg:h-[72px] lg:px-8" aria-label="Main">
+      <nav className="mx-auto flex h-16 max-w-site items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Main">
         <Link to={homeRoute} onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="shrink-0">
           {brand}
         </Link>
@@ -81,9 +81,10 @@ export function Navbar({ brand, items, homeRoute, theme = 'portfolio' }: Props) 
             if (item.highlight) {
               return (
                 <li key={item.id} className="mx-1.5">
-                  <button onClick={() => go(item)} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${isIW ? 'bg-navy text-ivory hover:bg-navy-700' : 'bg-rose-iron text-white hover:bg-[#9c3a3e]'}`}>
-                    <Icon name={isIW ? 'arrow' : 'drop'} className={`h-3.5 w-3.5 ${isIW ? 'rotate-180' : ''}`} strokeWidth={2} />
+                  <button onClick={() => go(item)} className={`inline-flex items-center gap-1.5 border-l border-navy/15 py-1 pl-4 font-display text-[15px] italic transition-colors ${isIW ? 'text-navy hover:text-teal' : 'text-rose-iron hover:text-[#8f3539]'}`}>
+                    {isIW && <Icon name="arrow" className="h-3.5 w-3.5 rotate-180" strokeWidth={1.8} />}
                     {item.label}
+                    {!isIW && <Icon name="drop" className="h-3.5 w-3.5" strokeWidth={1.8} />}
                   </button>
                 </li>
               )
@@ -93,10 +94,10 @@ export function Navbar({ brand, items, homeRoute, theme = 'portfolio' }: Props) 
                 <button
                   onClick={() => go(item)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`relative rounded-full px-3 py-2 text-[13px] font-medium transition-colors ${isActive ? 'text-navy' : 'text-charcoal/70 hover:text-navy'}`}
+                  className={`relative px-2.5 py-2 text-[13.5px] transition-colors ${isActive ? 'text-navy' : 'text-charcoal/65 hover:text-navy'}`}
                 >
                   {item.label}
-                  <span className={`absolute inset-x-3 -bottom-0.5 h-px origin-left bg-teal transition-transform duration-300 ${isActive ? 'scale-x-100' : 'scale-x-0'}`} />
+                  <span className={`absolute inset-x-2.5 bottom-1 h-px origin-left bg-navy transition-transform duration-300 ${isActive ? 'scale-x-100' : 'scale-x-0'}`} />
                 </button>
               </li>
             )

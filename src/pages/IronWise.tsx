@@ -26,7 +26,9 @@ export default function IronWise() {
     'IronWise is a student-led public health initiative making anaemia awareness accessible, bilingual and measurable for adolescent girls in India, through a digital hub, peer Iron Ambassadors and measured impact.',
     '#B5474B',
   )
-  useEffect(() => window.scrollTo({ top: 0 }), [])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [])
 
   return (
     <>

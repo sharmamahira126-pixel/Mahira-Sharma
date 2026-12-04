@@ -67,7 +67,7 @@ export function OxygenInfographic() {
   ]
 
   return (
-    <figure className="rounded-[1.75rem] border border-navy/[0.07] bg-white p-6 shadow-card sm:p-10">
+    <figure className="rounded-[4px] border border-navy/[0.07] bg-white p-6 sm:p-10">
       <figcaption className="mb-8 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-rose-iron">Infographic</p>
         <p className="mt-2 font-display text-2xl text-navy">From Iron to Energy: How Oxygen Travels</p>

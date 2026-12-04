@@ -31,7 +31,7 @@ export function Gallery({ images, tone = 'sage' }: { images: ImageAsset[]; tone?
           <button
             key={i}
             onClick={() => setOpen(i)}
-            className={`group relative overflow-hidden rounded-2xl text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+            className={`group relative overflow-hidden rounded-[4px] text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
             aria-label={`Open image: ${img.alt}`}
           >
             <ImageSlot image={img} tone={tone} aspect={i === 0 ? 'aspect-square md:aspect-auto md:h-full' : 'aspect-square'} className="transition-transform duration-700 group-hover:scale-[1.03]" />

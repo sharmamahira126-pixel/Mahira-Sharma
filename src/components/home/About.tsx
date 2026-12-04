@@ -1,48 +1,40 @@
 import { about } from '../../content/portfolio'
 import { site } from '../../content/site'
-import { Icon } from '../ui/Icon'
 import { ImageSlot, Reveal, Section, SectionHeading } from '../ui/primitives'
 
 export function About() {
+  const [lead, ...rest] = about.paragraphs
   return (
-    <Section id="about" tone="white">
-      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <Reveal className="relative order-2 lg:order-1">
-          <div className="lg:sticky lg:top-28">
-            <ImageSlot image={site.aboutPhoto} aspect="aspect-[4/5]" rounded="rounded-[1.75rem]" />
-            <figure className="relative -mt-14 ml-6 mr-6 rounded-2xl bg-navy p-6 text-ivory shadow-lift sm:ml-10">
-              <Icon name="molecule" className="mb-3 h-6 w-6 text-sage-200" />
-              <blockquote className="font-display text-lg italic leading-snug">
-                “Science matters most when it is communicated clearly and shared widely.”
-              </blockquote>
-            </figure>
-          </div>
+    <Section id="about">
+      <SectionHeading number="01" eyebrow="About" title={about.heading} />
+
+      <div className="grid gap-12 md:grid-cols-[200px_1fr] md:gap-10">
+        <Reveal className="order-2 md:order-1">
+          <ImageSlot image={{ ...site.aboutPhoto, alt: site.aboutPhoto.src ? site.aboutPhoto.alt : 'in the lab' }} aspect="aspect-[3/4]" pinned tilt={1.5} className="mx-auto max-w-[220px]" />
         </Reveal>
 
-        <div className="order-1 lg:order-2">
-          <SectionHeading eyebrow="About Me" title={about.heading} />
-          <Reveal className="space-y-5 text-[1.05rem] leading-relaxed text-charcoal/80">
-            {about.paragraphs.map((p) => (
+        <div className="order-1 grid gap-12 md:order-2 lg:grid-cols-[1.15fr_0.85fr]">
+          <Reveal className="space-y-5 text-[1.05rem] leading-[1.8] text-charcoal/80">
+            <p className="font-display text-[1.35rem] leading-[1.55] text-navy">{lead}</p>
+            {rest.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </Reveal>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {about.interests.map((it, i) => (
-              <Reveal key={it.title} delay={i * 60}>
-                <div className="group h-full rounded-2xl border border-navy/[0.08] bg-ivory p-5 transition-all duration-300 hover:-translate-y-1 hover:border-sage hover:bg-white hover:shadow-card">
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-white text-teal shadow-sm ring-1 ring-navy/5 transition-colors group-hover:bg-teal group-hover:text-white">
-                      <Icon name={it.icon} />
-                    </span>
-                    <span className="font-display text-sm text-navy/25">0{i + 1}</span>
+          <Reveal delay={100}>
+            <p className="smallcaps mb-3 text-[13px] font-semibold text-charcoal/55">What I keep coming back to</p>
+            <ol className="divide-y divide-navy/10 border-y border-navy/10">
+              {about.interests.map((it, i) => (
+                <li key={it.title} className="grid grid-cols-[2rem_1fr] gap-2 py-4">
+                  <span className="font-display text-sm italic text-teal">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="font-display text-[1.1rem] text-navy">{it.title}</h3>
+                    <p className="mt-0.5 text-sm leading-relaxed text-charcoal/65">{it.text}</p>
                   </div>
-                  <h3 className="font-display text-lg text-navy">{it.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-charcoal/70">{it.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
         </div>
       </div>
     </Section>

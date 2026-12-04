@@ -5,7 +5,7 @@ import type { IconName } from '../components/ui/Icon'
 /*  HERO                                                               */
 /* ------------------------------------------------------------------ */
 export const hero = {
-  eyebrow: 'Portfolio · Biochemistry & Biomedical Science',
+  eyebrow: 'IB Diploma student · Biochemistry & Biomedical Science',
   headline: 'Exploring the Science of Life, Health & Human Wellbeing.',
   intro: [
     'I am a high-school student interested in Biochemistry and Biomedical Science, with a curiosity about how scientific discoveries translate into better healthcare and real-world solutions.',
@@ -33,7 +33,7 @@ export const about = {
     { title: 'Biomedical Science', text: 'How human physiology works, and how disease is detected, understood and treated.', icon: 'microscope' },
     { title: 'Pharmaceutical Research', text: 'Drug quality, formulation and the journey of a medicine from lab to pharmacy shelf.', icon: 'pill' },
     { title: 'Healthcare & Diagnostics', text: 'The science behind clinical tests, analysers and evidence-based decisions.', icon: 'pulse' },
-    { title: 'Scientific Writing', text: 'Communicating research, ethics and evidence with clarity and care.', icon: 'pen' },
+    { title: 'Scientific Writing', text: 'Short essays that start with an everyday question and follow it into the biochemistry.', icon: 'pen' },
     { title: 'Community Health Awareness', text: 'Making health knowledge accessible, especially for adolescent girls.', icon: 'people' },
   ] as { title: string; text: string; icon: IconName }[],
 }
@@ -52,7 +52,7 @@ export const academics = {
     {
       grades: 'Grades 11 & 12',
       school: 'Jain International Residential School',
-      place: '',
+      place: 'Kanakapura Road, Bengaluru, Karnataka',
       curriculum: 'International Baccalaureate (IB) Diploma Programme',
     },
   ],
@@ -71,22 +71,24 @@ export const academics = {
   },
 
   /**
-   * IB scores (1–7 scale) as recorded in the master sheet.
-   * Use null for scores not yet available; they display as "To be updated".
+   * IB scores (1–7 scale).
+   * - Grade 11 Midterms: from the master sheet.
+   * - Grade 11 Finals: school transcript, Semester 2 examination, April 2026.
+   * Use null for scores not yet available; they display as "to come".
    */
   ib: {
     columns: ['Grade 11 Midterms', 'Grade 11 Finals', 'Grade 12 Midterms'],
     rows: [
-      { subject: 'English', level: 'SL', scores: [7, 7, null] },
+      { subject: 'English A: Language & Literature', level: 'SL', scores: [7, 7, null] },
       { subject: 'Hindi B', level: 'SL', scores: [6, 6, null] },
-      { subject: 'Mathematics AA', level: 'HL', scores: [5, 5, null] },
-      { subject: 'Biology', level: 'HL', scores: [6, 6, null] },
-      { subject: 'Chemistry', level: 'HL', scores: [6, 5, null] },
+      { subject: 'Mathematics: Analysis & Approaches', level: 'HL', scores: [5, 4, null] },
+      { subject: 'Biology', level: 'HL', scores: [6, 5, null] },
+      { subject: 'Chemistry', level: 'HL', scores: [6, 4, null] },
       { subject: 'Business Management', level: 'SL', scores: [7, 6, null] },
     ] as { subject: string; level: 'SL' | 'HL'; scores: (number | null)[] }[],
     /** Totals exactly as recorded; null = not recorded. */
-    totals: [null, 35, null] as (number | null)[],
-    note: 'Scores on the IB 1–7 scale, as recorded. Grade 12 midterm examinations have not yet taken place; this column will be updated.',
+    totals: [null, 32, null] as (number | null)[],
+    note: 'Grade 11 Finals are from the school transcript (Semester 2 examination, April 2026). Grade 12 midterms have not yet taken place.',
   },
 
   distinctions: [
@@ -127,7 +129,7 @@ export const activities: Activity[] = [
       'Attended cross-functional sessions on healthcare regulation, pricing and market access.',
       'Visited product demonstration facilities to understand diagnostic instruments and robotic systems.',
     ],
-    image: { src: '', alt: 'Meril internship photograph or certificate' },
+    image: { src: '', alt: 'Meril, L&D team' },
     link: { label: 'View certificate', href: '' },
   },
   {
@@ -143,7 +145,7 @@ export const activities: Activity[] = [
       'Created a presentation based on field findings.',
       'Participated in workshops on child rights.',
     ],
-    image: { src: '', alt: 'CRY volunteering photograph or certificate' },
+    image: { src: '', alt: 'CRY field survey' },
     link: { label: 'View certificate', href: '' },
   },
   {
@@ -159,7 +161,7 @@ export const activities: Activity[] = [
       'Developed a fintech concept helping microfinance operators track small cash flows and low-denomination notes.',
       'Contributed to product aesthetics, creative design and technical implementation.',
     ],
-    image: { src: '', alt: 'Makeathon team photograph or award' },
+    image: { src: '', alt: 'MicroMint team' },
     link: { label: 'View certificate', href: '' },
   },
   {
@@ -175,7 +177,7 @@ export const activities: Activity[] = [
       'Contributed to product positioning, pricing and go-to-market strategy.',
       'Presented the concept to external judges.',
     ],
-    image: { src: '', alt: 'Business pitch presentation photograph' },
+    image: { src: '', alt: 'pitch day' },
     link: { label: 'View certificate', href: '' },
   },
   {
@@ -189,7 +191,7 @@ export const activities: Activity[] = [
       'Created photography and video content.',
       'Managed editing and publishing requirements for the student-run media platform.',
     ],
-    image: { src: '', alt: 'Sample of student media photography' },
+    image: { src: '', alt: 'behind the camera' },
   },
   {
     id: 'laureate',
@@ -202,7 +204,7 @@ export const activities: Activity[] = [
       'Conducted declamation, extempore and debate activities.',
       'Encouraged participation and confidence among members.',
     ],
-    image: { src: '', alt: 'Laureate Club session photograph' },
+    image: { src: '', alt: 'Friday Laureate session' },
   },
   {
     id: 'menstrual',
@@ -216,7 +218,7 @@ export const activities: Activity[] = [
       'Covered menstrual hygiene, available products, physiology and common myths.',
       'Created an anonymous question box, the “Pink Box”, for students.',
     ],
-    image: { src: '', alt: 'Menstrual awareness session photograph' },
+    image: { src: '', alt: 'the Pink Box' },
   },
   {
     id: 'goodwin',
@@ -228,7 +230,7 @@ export const activities: Activity[] = [
     points: [
       'Completed a virtual job simulation exploring legal research and client advisory tasks in a life sciences dispute.',
     ],
-    image: { src: '', alt: 'Goodwin job simulation certificate' },
+    image: { src: '', alt: 'Goodwin certificate' },
     link: { label: 'View certificate', href: '' },
   },
   {
@@ -241,7 +243,7 @@ export const activities: Activity[] = [
     points: [
       'Completed a virtual job simulation exploring prescription processing, safe pharmacy operations and prioritisation.',
     ],
-    image: { src: '', alt: 'Walmart job simulation certificate' },
+    image: { src: '', alt: 'Walmart certificate' },
     link: { label: 'View certificate', href: '' },
   },
   {
@@ -257,7 +259,7 @@ export const activities: Activity[] = [
       'Explored the relationship between scientific progress and evolving ethical frameworks.',
       'Researched IVF, vaccines, organ transplantation and the Tuskegee Syphilis Study.',
     ],
-    image: { src: '', alt: 'Franklin Essay Prize submission or certificate' },
+    image: { src: '', alt: 'Franklin essay' },
     link: { label: 'Read essay', href: '' },
   },
 ]
@@ -396,24 +398,4 @@ export const courses: {
   },
 ]
 
-/* ------------------------------------------------------------------ */
-/*  BLOGS                                                              */
-/* ------------------------------------------------------------------ */
-/**
- * Add a real article by filling in `title`, `excerpt`, `href` and (optionally) `cover`.
- * Cards with an empty `href` display as "Forthcoming"; no articles are invented.
- */
-export const blogs: {
-  topic: string
-  title: string
-  excerpt: string
-  href: string
-  cover: ImageAsset
-}[] = [
-  { topic: 'Biochemistry', title: '', excerpt: 'Reflections on enzymes, metabolism and the molecular basis of life.', href: '', cover: { src: '', alt: 'Biochemistry article cover' } },
-  { topic: 'Biomedical Science', title: '', excerpt: 'How the body works, and how disease is detected and understood.', href: '', cover: { src: '', alt: 'Biomedical science article cover' } },
-  { topic: 'Healthcare Innovations', title: '', excerpt: 'Diagnostics, devices and ideas changing how care is delivered.', href: '', cover: { src: '', alt: 'Healthcare innovation article cover' } },
-  { topic: 'Pharmaceutical Research', title: '', excerpt: 'Drug quality, generics and the science behind the pharmacy shelf.', href: '', cover: { src: '', alt: 'Pharmaceutical research article cover' } },
-  { topic: 'Public Health Awareness', title: '', excerpt: 'Making health knowledge accessible, from anaemia to menstrual health.', href: '', cover: { src: '', alt: 'Public health article cover' } },
-  { topic: 'Scientific Ethics', title: '', excerpt: 'Where scientific progress meets consent, fairness and responsibility.', href: '', cover: { src: '', alt: 'Scientific ethics article cover' } },
-]
+// Blog posts live in ./blogs.ts

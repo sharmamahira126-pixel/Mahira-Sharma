@@ -36,10 +36,7 @@ export default function Home() {
         homeRoute="/"
         items={navLinks}
         brand={
-          <span className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-navy font-display text-sm text-ivory">MS</span>
-            <span className="font-display text-lg font-semibold text-navy">{site.name}</span>
-          </span>
+          <span className="font-display text-lg font-semibold text-navy">{site.name}</span>
         }
       />
       <main>

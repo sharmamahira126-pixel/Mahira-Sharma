@@ -4,7 +4,8 @@ A two-page website built with **React, TypeScript, Tailwind CSS and Vite**:
 
 | Page | Route | Purpose |
 | --- | --- | --- |
-| Personal portfolio | `#/` | Hero, About, Academics, Activities, Research, Internships, Online Learning, Blogs, Contact |
+| Personal portfolio | `#/` | Hero, About, Academics, Activities, Research, Internships, Online Learning, Writing, Contact |
+| Essay reader | `#/writing/<slug>` | One page per blog post, with previous/next links |
 | IronWise | `#/ironwise` | Dedicated anaemia-awareness initiative: problem, education, digital hub, ambassadors, toolkit, impact, gallery, founder |
 
 ## Run locally
@@ -26,7 +27,8 @@ All text, scores, links and images live in **`src/content/`**:
 | File | What it controls |
 | --- | --- |
 | `site.ts` | Name, **resume link**, **LinkedIn URL**, optional public email, portrait photos, navigation |
-| `portfolio.ts` | Hero text, About, interests, CBSE & IB scores, activities, research, internships, courses, blogs |
+| `portfolio.ts` | Hero text, About, interests, CBSE & IB scores, activities, research, internships, courses |
+| `blogs.ts` | The essays shown under Writing; each opens at `#/writing/<slug>` |
 | `ironwise.ts` | Every section of the IronWise page, including toolkit files and impact metrics |
 
 ### Photos and certificates
@@ -41,9 +43,10 @@ An empty `src: ''` shows an elegant labelled placeholder.
 
 An empty link (`''`) renders as a muted **"… · soon"** button, so there are never broken links.
 
-### Blogs
-In `portfolio.ts → blogs`, fill in `title`, `excerpt`, `href` (and optionally `cover`).
-Cards without an `href` display as *Forthcoming*.
+### Blog posts
+Essays live in `src/content/blogs.ts`. To add one, copy an existing entry and give it a
+unique `slug`, a `title`, a `topic` and its `paragraphs` (one string per paragraph).
+The first post in the list is featured as "Start here". Topics become the filter tabs automatically.
 
 ### IronWise impact metrics
 In `ironwise.ts → impact.metrics`, set `value` (e.g. `'450'` or `'+32%'`) only once an

@@ -24,7 +24,7 @@ export const iw = {
 
   /* ---------------- 11. Problem ---------------- */
   problem: {
-    heading: 'Why IronWise Matters',
+    heading: 'Why IronWise matters',
     paragraphs: [
       'Anaemia occurs when the body does not have enough healthy red blood cells or haemoglobin to carry sufficient oxygen to its tissues.',
       'Iron is essential for haemoglobin production. Without enough iron, the body cannot make enough haemoglobin, and less oxygen reaches the muscles, brain and organs.',
@@ -49,7 +49,7 @@ export const iw = {
 
   /* ---------------- 12. Understanding Iron & Anaemia ---------------- */
   learn: {
-    heading: 'Understanding Iron & Anaemia',
+    heading: 'Understanding iron & anaemia',
     topics: [
       { q: 'What is iron?', a: 'Iron is a mineral the body needs to make haemoglobin. We get it from food, and the body cannot produce it on its own.' },
       { q: 'What is haemoglobin?', a: 'Haemoglobin is an iron-containing protein inside red blood cells. It picks up oxygen and gives red blood cells their colour.' },
@@ -76,7 +76,7 @@ export const iw = {
 
   /* ---------------- 13. Digital Hub ---------------- */
   hub: {
-    heading: 'Making Health Knowledge Accessible',
+    heading: 'Making health knowledge accessible',
     text: 'The IronWise Digital Hub is a proposed bilingual (English and Hindi) educational website: a permanent, free resource that girls, teachers and families can return to long after an awareness session ends.',
     modules: [
       { n: 1, title: 'Understanding Iron and Haemoglobin', titleHi: 'आयरन और हीमोग्लोबिन को समझना', summary: 'What iron does, what haemoglobin is, and how oxygen travels.', href: '' },
@@ -90,7 +90,7 @@ export const iw = {
 
   /* ---------------- 14. Ambassadors ---------------- */
   ambassadors: {
-    heading: 'Knowledge Shared by Students',
+    heading: 'Knowledge shared by students',
     text: 'Girls often find it easier to ask a peer about health than an adult. IronWise aims to create and train 8–10 student Iron Ambassadors who can conduct awareness sessions in their respective schools, so knowledge keeps spreading long after a single visit.',
     journey: [
       { title: 'Learn about anaemia', text: 'Build a clear foundation in iron, haemoglobin and anaemia.' },
@@ -115,7 +115,7 @@ export const iw = {
 
   /* ---------------- 16. Impact ---------------- */
   impact: {
-    heading: 'From Awareness to Measurable Understanding',
+    heading: 'From awareness to measurable understanding',
     previous: [
       'More than 2,000 adolescent girls reached through awareness sessions over two years.',
       'School-based engagement.',

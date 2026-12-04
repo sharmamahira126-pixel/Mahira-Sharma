@@ -9,7 +9,8 @@
   }
   body {
     @apply bg-ivory font-sans text-charcoal antialiased;
-    font-feature-settings: 'ss01', 'cv11';
+    /* faint paper grain, so the background reads as stock rather than flat colour */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.19 0 0 0 0 0.2 0 0 0 0 0.23 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection {
     @apply bg-sage/40 text-navy;
@@ -17,43 +18,74 @@
   h1, h2, h3, h4 {
     text-wrap: balance;
   }
+  p {
+    text-wrap: pretty;
+  }
 }
 
-/* Scroll-reveal */
+@layer components {
+  /* Text link with a hand-drawn-feeling underline that thickens on hover */
+  .ink-link {
+    @apply text-navy;
+    text-decoration: underline;
+    text-decoration-color: rgba(130, 155, 134, 0.7);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s, text-decoration-thickness 0.2s;
+  }
+  .ink-link:hover {
+    text-decoration-color: #527f80;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Small caps used for quiet labels instead of tracked-out uppercase */
+  .smallcaps {
+    font-variant: all-small-caps;
+    letter-spacing: 0.06em;
+  }
+
+  /* Highlighter-pen mark */
+  .highlight {
+    background: linear-gradient(transparent 62%, rgba(201, 160, 80, 0.28) 62%);
+    padding: 0 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Essay body: drop cap on the first paragraph */
+  .essay > p:first-of-type::first-letter {
+    @apply font-display text-navy;
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.82;
+    padding: 0.06em 0.12em 0 0;
+  }
+
+  /* A strip of tape for pinned photos */
+  .tape::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 84px;
+    height: 22px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(230, 226, 214, 0.85);
+    box-shadow: 0 1px 1px rgba(48, 52, 59, 0.08);
+    z-index: 2;
+  }
+}
+
+/* Scroll-reveal: gentle, and only once */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(10px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
-
-/* Subtle texture for image placeholders */
-.placeholder-grain::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(currentColor 0.6px, transparent 0.6px);
-  background-size: 14px 14px;
-  opacity: 0.09;
-}
-
-/* Fine scientific grid used behind hero sections */
-.sci-grid {
-  background-image:
-    linear-gradient(rgba(23, 43, 69, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 43, 69, 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.animate-float { animation: float-slow 7s ease-in-out infinite; }
 
 @keyframes flow {
   to { stroke-dashoffset: -40; }
@@ -63,5 +95,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .animate-float, .animate-flow { animation: none; }
+  .animate-flow { animation: none; }
 }

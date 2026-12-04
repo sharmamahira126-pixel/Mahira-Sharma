@@ -8,7 +8,7 @@ export function assetUrl(path: string) {
   return import.meta.env.BASE_URL + path.replace(/^\//, '')
 }
 
-/* ---------------- Reveal: fade-up on scroll ---------------- */
+/* ---------------- Reveal: a quiet fade on first view ---------------- */
 export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
@@ -23,7 +23,7 @@ export function Reveal({ children, className = '', delay = 0 }: { children: Reac
           io.disconnect()
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      { rootMargin: '0px 0px -6% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -35,94 +35,135 @@ export function Reveal({ children, className = '', delay = 0 }: { children: Reac
   )
 }
 
-/* ---------------- Section shell + heading ---------------- */
+/* ---------------- Section shell ---------------- */
 export function Section({ id, children, className = '', tone = 'ivory' }: { id?: string; children: ReactNode; className?: string; tone?: 'ivory' | 'white' | 'navy' | 'sage' }) {
   const tones = {
-    ivory: 'bg-ivory',
-    white: 'bg-white',
+    ivory: '',
+    white: 'bg-white/60',
     navy: 'bg-navy text-ivory',
-    sage: 'bg-sage-100',
+    sage: 'bg-sage-100/70',
   }
   return (
-    <section id={id} className={`scroll-mt-20 py-20 md:py-28 ${tones[tone]} ${className}`}>
+    <section id={id} className={`scroll-mt-16 py-16 md:py-24 ${tones[tone]} ${className}`}>
       <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
   )
 }
 
-export function SectionHeading({ eyebrow, title, intro, light = false, center = false }: { eyebrow: string; title: string; intro?: string; light?: boolean; center?: boolean }) {
+/**
+ * Editorial section heading: a ruled line, a numbered label in the margin,
+ * and the title beside it, like a chapter opening in a printed report.
+ */
+export function SectionHeading({ eyebrow, title, intro, light = false, center = false, number }: { eyebrow: string; title: string; intro?: string; light?: boolean; center?: boolean; number?: string }) {
+  if (center) {
+    return (
+      <Reveal className="mx-auto mb-12 max-w-2xl text-center md:mb-14">
+        <p className={`font-display text-base italic ${light ? 'text-sage-200' : 'text-teal'}`}>{eyebrow}</p>
+        <h2 className={`mt-2 font-display text-3xl leading-tight sm:text-4xl ${light ? 'text-ivory' : 'text-navy'}`}>{title}</h2>
+        {intro && <p className={`mt-4 text-[1.05rem] leading-relaxed ${light ? 'text-ivory/75' : 'text-charcoal/75'}`}>{intro}</p>}
+      </Reveal>
+    )
+  }
   return (
-    <Reveal className={`mb-12 md:mb-16 ${center ? 'mx-auto text-center' : ''} max-w-3xl`}>
-      <p className={`mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.22em] ${light ? 'text-sage-200' : 'text-teal'} ${center ? 'justify-center' : ''}`}>
-        <span className={`h-px w-8 ${light ? 'bg-sage-200' : 'bg-teal'}`} />
+    <Reveal className={`mb-12 grid gap-3 border-t pt-5 md:mb-16 md:grid-cols-[200px_1fr] md:gap-10 ${light ? 'border-white/20' : 'border-navy/20'}`}>
+      <p className={`font-display text-[15px] italic ${light ? 'text-sage-200' : 'text-teal'}`}>
+        {number && <span className="mr-2 not-italic tabular-nums">{number}</span>}
         {eyebrow}
       </p>
-      <h2 className={`font-display text-3xl leading-tight sm:text-4xl md:text-[2.75rem] ${light ? 'text-ivory' : 'text-navy'}`}>{title}</h2>
-      {intro && <p className={`mt-5 text-lg leading-relaxed ${light ? 'text-ivory/75' : 'text-charcoal/75'}`}>{intro}</p>}
+      <div className="max-w-3xl">
+        <h2 className={`font-display text-[2rem] leading-[1.15] sm:text-[2.5rem] ${light ? 'text-ivory' : 'text-navy'}`}>{title}</h2>
+        {intro && <p className={`mt-4 text-[1.05rem] leading-relaxed ${light ? 'text-ivory/75' : 'text-charcoal/75'}`}>{intro}</p>}
+      </div>
     </Reveal>
   )
 }
 
-/* ---------------- Status badge ---------------- */
-const statusStyles: Record<Status, { label: string; cls: string; icon: IconName }> = {
-  completed: { label: 'Completed', cls: 'bg-sage-100 text-[#4E6B53] ring-sage/40', icon: 'check' },
-  published: { label: 'Published', cls: 'bg-teal-100 text-teal ring-teal/30', icon: 'check' },
-  ongoing: { label: 'Ongoing', cls: 'bg-[#F4EBD9] text-[#8A6A2E] ring-[#D9C49A]', icon: 'clock' },
-  planned: { label: 'Planned', cls: 'bg-white text-navy/70 ring-navy/20 border-dashed', icon: 'clock' },
+/* ---------------- Status: a quiet small-caps marker, not a pill ---------------- */
+const statusStyles: Record<Status, { label: string; dot: string; text: string }> = {
+  completed: { label: 'Completed', dot: 'bg-sage', text: 'text-[#4E6B53]' },
+  published: { label: 'Published', dot: 'bg-teal', text: 'text-teal' },
+  ongoing: { label: 'Ongoing', dot: 'bg-[#C9A050]', text: 'text-[#8A6A2E]' },
+  planned: { label: 'Planned', dot: 'border border-navy/50 bg-transparent', text: 'text-navy/70' },
 }
 export function StatusBadge({ status }: { status: Status }) {
   const s = statusStyles[status]
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ring-1 ${s.cls}`}>
-      <Icon name={s.icon} className="h-3 w-3" strokeWidth={2.2} />
+    <span className={`smallcaps inline-flex items-center gap-1.5 text-[13px] font-semibold ${s.text}`}>
+      <span className={`h-[7px] w-[7px] rounded-full ${s.dot}`} />
       {s.label}
     </span>
   )
 }
 
-/* ---------------- Image slot: real image or elegant placeholder ---------------- */
-export function ImageSlot({ image, className = '', aspect = 'aspect-[4/3]', tone = 'sage', rounded = 'rounded-2xl' }: { image: ImageAsset; className?: string; aspect?: string; tone?: 'sage' | 'navy' | 'rose'; rounded?: string }) {
+/* ---------------- Photographs ---------------- */
+/**
+ * Shows the real image when `src` is set. Otherwise shows a paper print
+ * waiting for its photo, captioned in handwriting with what belongs there.
+ */
+export function ImageSlot({ image, className = '', aspect = 'aspect-[4/3]', tone = 'sage', rounded = 'rounded-[3px]', pinned = false, tilt = 0 }: { image: ImageAsset; className?: string; aspect?: string; tone?: 'sage' | 'navy' | 'rose'; rounded?: string; pinned?: boolean; tilt?: number }) {
+  const frame = pinned ? 'tape relative bg-white p-2 pb-9 shadow-paper' : ''
+  const style = tilt ? { transform: `rotate(${tilt}deg)` } : undefined
   if (image.src) {
-    return <img src={assetUrl(image.src)} alt={image.alt} loading="lazy" className={`${aspect} ${rounded} w-full object-cover ${className}`} />
+    const img = <img src={assetUrl(image.src)} alt={image.alt} loading="lazy" className={`${aspect} ${rounded} w-full object-cover ${pinned ? '' : className}`} />
+    return pinned ? (
+      <figure className={`${frame} ${className}`} style={style}>
+        {img}
+        <figcaption className="absolute inset-x-2 bottom-1.5 truncate text-center font-hand text-lg text-charcoal/70">{image.alt}</figcaption>
+      </figure>
+    ) : (
+      img
+    )
   }
   const tones = {
-    sage: 'from-sage-100 via-ivory to-teal-100 text-teal',
-    navy: 'from-navy-700 via-navy to-navy-900 text-sage-200',
-    rose: 'from-rose-soft via-ivory to-sage-100 text-rose-iron',
+    sage: 'bg-[#EEF0EA] text-teal/80',
+    navy: 'bg-navy-700 text-sage-200',
+    rose: 'bg-[#F4ECE8] text-rose-iron/80',
   }
-  return (
-    <div role="img" aria-label={`Placeholder: ${image.alt}`} className={`placeholder-grain relative flex ${aspect} ${rounded} w-full items-center justify-center overflow-hidden bg-gradient-to-br ${tones[tone]} ${className}`}>
-      <div className="absolute inset-3 rounded-[inherit] border border-dashed border-current opacity-25" />
-      <div className="relative flex max-w-[80%] flex-col items-center gap-2 text-center">
-        <Icon name="image" className="h-7 w-7 opacity-70" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] opacity-80">{image.alt}</span>
-      </div>
+  const empty = (
+    <div
+      role="img"
+      aria-label={`Photo to be added: ${image.alt}`}
+      className={`relative flex ${aspect} ${rounded} w-full items-center justify-center overflow-hidden ${tones[tone]} ${pinned ? '' : className}`}
+      style={{ backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 9px, rgba(23,43,69,.035) 9px 10px)' }}
+    >
+      <span className="flex max-w-[80%] flex-col items-center gap-1 text-center">
+        <Icon name="image" className="h-5 w-5 opacity-50" />
+        {!pinned && <span className="font-hand text-xl leading-tight opacity-90">{image.alt}</span>}
+      </span>
     </div>
+  )
+  return pinned ? (
+    <figure className={`${frame} ${className}`} style={style}>
+      {empty}
+      <figcaption className="absolute inset-x-2 bottom-1 truncate text-center font-hand text-lg text-charcoal/65">{image.alt}</figcaption>
+    </figure>
+  ) : (
+    empty
   )
 }
 
 /* ---------------- Buttons & document links ---------------- */
 type BtnVariant = 'primary' | 'outline' | 'light' | 'ghost' | 'rose'
 const btn: Record<BtnVariant, string> = {
-  primary: 'bg-navy text-ivory hover:bg-navy-700 shadow-card',
-  outline: 'border border-navy/25 text-navy hover:border-navy hover:bg-navy hover:text-ivory',
+  primary: 'bg-navy text-ivory hover:bg-navy-700',
+  outline: 'border border-navy/30 text-navy hover:border-navy hover:bg-navy/[0.03]',
   light: 'bg-ivory text-navy hover:bg-white',
-  ghost: 'text-navy hover:text-teal px-0',
-  rose: 'bg-rose-iron text-white hover:bg-[#9c3a3e] shadow-card',
+  ghost: '!px-0 !py-0 ink-link',
+  rose: 'bg-rose-iron text-white hover:bg-[#9c3a3e]',
 }
-export const btnBase = 'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal'
+export const btnBase = 'inline-flex items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal'
 
 /**
- * A link button that degrades to a "Coming soon" state when its href is empty,
- * so placeholders never produce broken links.
+ * A link button. When its href is empty it renders as a quiet note
+ * ("coming soon") so placeholders never become broken links.
  */
 export function LinkButton({ link, icon = 'arrow', variant = 'outline', className = '', download = false }: { link: LinkAsset; icon?: IconName; variant?: BtnVariant; className?: string; download?: boolean }) {
   if (!link.href) {
+    const onDark = variant === 'light'
     return (
-      <span aria-disabled="true" title="Coming soon" className={`${btnBase} cursor-not-allowed border border-dashed ${variant === 'light' ? 'border-ivory/40 text-ivory/80' : 'border-navy/25 text-navy/70'} ${className}`}>
-        <Icon name={icon} className="h-4 w-4" />
-        {link.label}
-        <span className="text-[10px] font-medium uppercase tracking-wider opacity-80">· soon</span>
+      <span aria-disabled="true" title="Coming soon" className={`inline-flex cursor-default items-center gap-1.5 py-2.5 text-sm ${onDark ? 'text-ivory/70' : 'text-charcoal/55'} ${className.replace(/!?p[xy]?-\S+/g, '')}`}>
+        <span className="underline decoration-dashed decoration-1 underline-offset-4">{link.label}</span>
+        <span className="font-hand text-lg leading-none opacity-80">· soon</span>
       </span>
     )
   }
@@ -133,14 +174,15 @@ export function LinkButton({ link, icon = 'arrow', variant = 'outline', classNam
       target={external || download ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       download={download || undefined}
-      className={`${btnBase} ${btn[variant]} ${className}`}
+      className={`${variant === 'ghost' ? 'inline-flex items-center gap-1.5 text-sm font-semibold' : btnBase} ${btn[variant]} ${className}`}
     >
-      <Icon name={icon} className="h-4 w-4" />
+      {variant !== 'ghost' && <Icon name={icon} className="h-4 w-4" />}
       {link.label}
+      {variant === 'ghost' && <Icon name="arrow" className="h-3.5 w-3.5" />}
     </a>
   )
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-2xl border border-navy/[0.07] bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${className}`}>{children}</div>
+  return <div className={`rounded-[4px] border border-navy/[0.12] bg-white/80 ${className}`}>{children}</div>
 }
