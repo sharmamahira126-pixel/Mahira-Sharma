@@ -168,10 +168,11 @@ export function LinkButton({ link, icon = 'arrow', variant = 'outline', classNam
     )
   }
   const external = /^https?:/.test(link.href)
+  const isFile = /\.(pdf|jpe?g|png|webp)$/i.test(link.href)
   return (
     <a
       href={assetUrl(link.href)}
-      target={external || download ? '_blank' : undefined}
+      target={external || download || isFile ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
       download={download || undefined}
       className={`${variant === 'ghost' ? 'inline-flex items-center gap-1.5 text-sm font-semibold' : btnBase} ${btn[variant]} ${className}`}

@@ -228,10 +228,11 @@ export const activities: Activity[] = [
     category: 'Virtual Experience',
     status: 'completed',
     points: [
-      'Completed a virtual job simulation exploring legal research and client advisory tasks in a life sciences dispute.',
+      'Completed a Forage virtual job simulation set in a life sciences dispute.',
+      'Tasks: assessing subject-matter jurisdiction, conducting focused legal research and advising the client on strategic next steps.',
     ],
-    image: { src: '', alt: 'Goodwin certificate' },
-    link: { label: 'View certificate', href: '' },
+    image: { src: 'images/goodwin-certificate.jpg', alt: 'Goodwin certificate' },
+    link: { label: 'View certificate', href: 'images/goodwin-certificate.jpg' },
   },
   {
     id: 'walmart',
@@ -241,10 +242,11 @@ export const activities: Activity[] = [
     category: 'Virtual Experience',
     status: 'completed',
     points: [
-      'Completed a virtual job simulation exploring prescription processing, safe pharmacy operations and prioritisation.',
+      'Completed a Forage virtual job simulation in a pharmacy setting.',
+      'Tasks: filling prescriptions and supporting safe operations; problem-solving, prioritisation and proactive teamwork.',
     ],
-    image: { src: '', alt: 'Walmart certificate' },
-    link: { label: 'View certificate', href: '' },
+    image: { src: 'images/walmart-certificate.jpg', alt: 'Walmart certificate' },
+    link: { label: 'View certificate', href: 'images/walmart-certificate.jpg' },
   },
   {
     id: 'franklin',
@@ -255,12 +257,12 @@ export const activities: Activity[] = [
     category: 'Writing',
     status: 'completed',
     points: [
-      'Submitted an essay in the Natural Sciences category.',
+      'Submitted an essay in the Natural Sciences category, awarded a certificate of participation by Essai Education.',
       'Explored the relationship between scientific progress and evolving ethical frameworks.',
       'Researched IVF, vaccines, organ transplantation and the Tuskegee Syphilis Study.',
     ],
-    image: { src: '', alt: 'Franklin essay' },
-    link: { label: 'Read essay', href: '' },
+    image: { src: 'images/franklin-certificate.jpg', alt: 'Franklin certificate' },
+    link: { label: 'Read essay (PDF)', href: 'documents/franklin-essay-2026.pdf' },
   },
 ]
 
